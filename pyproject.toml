@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "machina-ratiocinatrix"
-version = "0.0.15"
+version = "0.0.16"
 authors = [
     {name="Machina Ratiocinatrix", email="machina.ratio@gmail.com"},
     {name="Alexander Fedotov", email="alex.fedotov@aol.com"}
@@ -25,7 +25,6 @@ dependencies = [
 ]
 
 [project.scripts]
-machina-ratiocinatrix = "machina_ratiocinatrix.server:app"
 machina = "machina_ratiocinatrix.cli:run"
 
 [project.urls]

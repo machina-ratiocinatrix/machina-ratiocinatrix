@@ -12,7 +12,7 @@ import fileinput
 import argparse
 import syslog
 from .config import Config
-from .main import machina
+from .utilities import new_plato_text
 
 
 def options_and_arguments():
@@ -64,7 +64,42 @@ def run():
 
     config = Config()
 
+    if args.provider_api_key:
+        if args.provider_api_key.startswith('sk-'):
+            if args.provider_api_key.startswith('sk-proj-'):
+                config.provider = 'OpenAI'
+                os.environ['OPENAI_API_KEY'] = args.provider_api_key
+            elif args.provider_api_key.startswith('sk-ant-'):
+                config.provider = 'Anthropic'
+                os.environ['ANTHROPIC_API_KEY'] = args.provider_api_key
+            else:
+                config.provider = 'DepSek'
+                os.environ['DEPSEK_API_KEY'] = args.provider_api_key
+
+        config.provider_api_key = args.provider_api_key
+
+        if args.github_token:
+            config.github_token = args.github_token
+            os.environ['GITHUB_TOKEN'] = args.github_token
+
+    # Ingest files line by line. Join is here for long files.
+    lines = []
+    for line in fileinput.input(files=args.filenames or ['-'], encoding="utf-8"):
+        lines.append(line)
+    raw_input = "".join(lines)
+
+    from .main import machina
+
     try:
+        thoughts, text = machina(raw_input, config)
+        output = new_plato_text(thoughts, text, config.name)
+        if args.append:
+            output = raw_input + '\n\n' + output
+        sys.stdout.write(output)
+        sys.stdout.flush()
+
+        # Assesment and signals.
+
         utterance = "Machina is ready"
         # Open syslog connection
         syslog.openlog(

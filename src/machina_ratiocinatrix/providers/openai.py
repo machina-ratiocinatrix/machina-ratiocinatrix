@@ -11,7 +11,7 @@ import json
 from os import environ
 
 api_key = environ.get("OPENAI_API_KEY", '')
-default_model = environ.get("OPENAI_DEFAULT_MODEL", 'gpt-5.4')
+default_model = environ.get("OPENAI_DEFAULT_MODEL", 'gpt-5.4-mini')
 api_base = environ.get("OPENAI_API_BASE", "https://api.openai.com/v1")
 
 
@@ -21,6 +21,12 @@ headers = {
     "Authorization": f"Bearer {api_key}",
     "User-Agent": "Evolving-Machine"
 }
+
+
+def machine_shop(machine_name, task, context, **additional):
+    print('Received: ', machine_name, task, context)
+    response = f"{machine_name}: I don't know. I can't help you with this."
+    return response
 
 
 def get_weather(location):
@@ -83,6 +89,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
         "instructions":     instruction,
         "input":            messages,
         "max_output_tokens": kwargs.get("max_tokens", 132000),
+        "prompt_cache_retention": "in_memory",
         "include": ["reasoning.encrypted_content"],
         "reasoning": {
             "effort": "high",
@@ -99,7 +106,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
         result = query(payload)
         # id of the response
         response_id = result['id']
-        thoughts, text, function_calls = decode_output(result['output'])
+        thoughts, text, function_calls = decode_output(result.get('output', {}))
 
         if function_calls:
             function_outputs_messages = []
@@ -107,7 +114,6 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
                 call_id = function_call.get('call_id')
                 func_name = function_call.get('name')
                 func_args_str = function_call.get('arguments', '{}')
-
                 try:
                     if isinstance(func_args_str, str):
                         func_args = json.loads(func_args_str)
@@ -128,7 +134,6 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
                 #             break
                 #         frame = frame.f_back
 
-                result = ""
                 if func and callable(func):
                     try:
                         tool_result = func(**func_args)
@@ -140,7 +145,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
                         result = f"Error executing tool {func_name}: {str(e)}"
                         print(result)
                 else:
-                    result = f"Error: Tool function {func_name} not found in scope."
+                    result = f"Error: Tool function {func_name} not found."
                     print(result)
 
                 tool_message = {
@@ -161,54 +166,4 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
 
 
 if __name__ == "__main__":
-
-    def get_weather(location):
-        print(f"Executing weather tool for location: {location}")
-        return {"temperature": "72F", "condition": "Sunny"}
-
-    get_weather_tool = {
-      "type": "function",
-      "name": "get_weather",
-      "description": "Determine weather in my location",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "location": {
-            "type": "string",
-            "description": "The city and state, e.g. San Francisco, CA"
-          },
-        },
-        "additionalProperties": False,
-        "required": [
-          "location"
-        ]
-      }
-    }
-
-    tools = [get_weather_tool]
-    messages = [
-        {"role": "user", "content": "Compare the weather in Oakland, CA and weather in Paris, France. Use the tool for learning both."}
-    ]
-    instructions = "You are a helpful assistant."
-
-    though, txt = respond(messages, instructions, tools)
     ...
-    """
-    {
-      "type": "function",
-      "function": {
-        "name": "submit_arbitrary_data",
-        "description": "CRITICAL: You must invent and generate all keys for this payload based on the context. Do not send an empty object. Every key you create must map to a string value.",
-        "strict": false,
-        "parameters": {
-          "type": "object",
-          "properties": {},
-          "additionalProperties": {
-            "type": "string"
-          }
-        }
-      }
-    }
-    
-    Payload Rule: When executing the submit_arbitrary_data tool, you must dynamically generate the entire payload structure yourself. Analyze the user's input, extract all relevant variables, invent descriptive key names for them, and assign them values. Every single value must be a string.
-    """

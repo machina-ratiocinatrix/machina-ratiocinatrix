@@ -14,11 +14,6 @@ from .utilities import (plato_text_to_muj,
                         llm_soup_to_text)
 
 
-def get_weather(location):
-    print(f"Executing weather tool for location: {location}")
-    return {"temperature": "72F", "condition": "Sunny"}
-
-
 def machina(plato_text, config, **kwargs):
     """Core agent logic.
 
@@ -53,6 +48,46 @@ def machina(plato_text, config, **kwargs):
         )
 
         thoughts = llm_soup_to_text(thoughts)
+        return thoughts, text
+
+    elif provider == 'DepSek':
+        # Transform plato_text to CMJ format
+        messages = plato_text_to_cmj(plato_text=plato_text,
+                                     machine_name=name)
+        # Call OpenAI API via opehaina
+        environ['DEPSEK_API_KEY'] = api_key
+        try:
+            from .providers import depsek
+        except ImportError:
+            print("depsek module is missing.", file=sys.stderr)
+            sys.exit(1)
+
+        thoughts, text = depsek.respond(
+            messages=messages,
+            instructions=system_prompt,
+            **kwargs
+        )
+
+        return thoughts, text
+
+    elif provider == 'Meta':
+        # Transform plato_text to CMJ format
+        messages = plato_text_to_cmj(plato_text=plato_text,
+                                     machine_name=name)
+        # Call OpenAI API via opehaina
+        environ['META_API_KEY'] = api_key
+        try:
+            from .providers import camelids
+        except ImportError:
+            print("openai module is missing.", file=sys.stderr)
+            sys.exit(1)
+
+        thoughts, text = camelids.respond(
+            messages=messages,
+            instructions=system_prompt,
+            **kwargs
+        )
+
         return thoughts, text
 
 
