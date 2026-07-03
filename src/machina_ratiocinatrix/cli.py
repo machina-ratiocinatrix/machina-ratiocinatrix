@@ -65,10 +65,10 @@ def run():
             sys.exit(1)
 
     # Ingest files line by line. Join is here for long files.
-    lines = []
-    for line in fileinput.input(files=args.filenames or ['-'], encoding="utf-8"):
-        lines.append(line)
-    raw_input = "".join(lines)
+    # lines = []
+    # for line in fileinput.input(files=args.filenames or ['-'], encoding="utf-8"):
+    #     lines.append(line)
+    # raw_input = "".join(lines)
 
     config = Config()
 
