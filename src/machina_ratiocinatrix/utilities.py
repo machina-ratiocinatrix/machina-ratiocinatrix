@@ -419,6 +419,7 @@ def messages_to_mpj(messages):
 
 
 def newtls_to_oldtls(tools_definition):
+    tools = []
     for tool in tools_definition:
         typ = tool.pop('type', '')
         if typ == 'function':
@@ -426,5 +427,7 @@ def newtls_to_oldtls(tools_definition):
                 'type': typ,
                 'function': tool
             }
+            tools.append(old_tool)
         else:
             continue
+    return tools
