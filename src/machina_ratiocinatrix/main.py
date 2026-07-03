@@ -11,7 +11,8 @@ from .githf import fetch_instructions
 from .utilities import (plato_text_to_muj,
                         plato_text_to_mpuj,
                         plato_text_to_cmj,
-                        llm_soup_to_text)
+                        llm_soup_to_text,
+                        newtls_to_oldtls)
 
 
 def machina(plato_text, config, **kwargs):
@@ -54,7 +55,9 @@ def machina(plato_text, config, **kwargs):
         # Transform plato_text to CMJ format
         messages = plato_text_to_cmj(plato_text=plato_text,
                                      machine_name=name)
-        # Call OpenAI API via opehaina
+        # Transform new tools definition into an old one.
+        oldtls = newtls_to_oldtls(tools_definition=tools)
+        # Call DepSek API
         environ['DEPSEK_API_KEY'] = api_key
         try:
             from .providers import depsek
@@ -65,6 +68,7 @@ def machina(plato_text, config, **kwargs):
         thoughts, text = depsek.respond(
             messages=messages,
             instructions=system_prompt,
+            tools=oldtls,
             **kwargs
         )
 

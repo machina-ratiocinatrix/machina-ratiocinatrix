@@ -97,6 +97,8 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
         payload['tools'] = tools
         payload['tool_choice'] = 'auto'
 
+    complete_thoughts = ''
+
     while True:
         # Query the API
         result = query(payload)
@@ -105,6 +107,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
         completion_message = result['choices'][0]['message']
         instruction_and_contents.append(completion_message)
         thoughts = completion_message.get('reasoning_content', '')
+        complete_thoughts += '\n\n' + thoughts + '\n\n'
         text = completion_message.get('content', '')
         function_calls = completion_message.get('tool_calls', [])
 
