@@ -21,6 +21,14 @@ def options_and_arguments():
         epilog="Example:  machina input_text.txt > output_text.txt"
     )
 
+    # Give the access key and token, or set the environment variables in advance.
+    parser.add_argument('-p', '--provider-api-key',
+                        default=os.getenv('PROVIDER_API_KEY', 'no_key'),
+                        help="LLM provider API key (defaults to $PROVIDER_API_KEY)")
+    parser.add_argument('-g', '--github-token',
+                        default=os.getenv('GITHUB_TOKEN', 'no_token'),
+                        help="GitHub API token (defaults to $GITHUB_TOKEN)")
+
     parser.add_argument('-a', '--append',
                         action='store_true',
                         help="Append the proceeds to the input.")
