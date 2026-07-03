@@ -25,7 +25,7 @@ def machina(plato_text, config, **kwargs):
     # Fetch the confidential system prompt, name is for a checkup.
     name, verb, system_prompt, tools, rubric = fetch_instructions(config)
 
-    system_prompt += rubric
+    system_prompt += '\n' + rubric
 
     # Load an appropriate library and query the API.
     provider = config.provider

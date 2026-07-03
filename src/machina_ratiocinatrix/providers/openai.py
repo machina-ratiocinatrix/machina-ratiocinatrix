@@ -30,7 +30,7 @@ def machine_shop(machine_name, task, context, **additional):
 
 
 def get_weather(location):
-    print(f"Executing weather tool for location: {location}")
+    # print(f"Executing weather tool for location: {location}")
     return {"temperature": "72F", "condition": "Sunny"}
 
 
