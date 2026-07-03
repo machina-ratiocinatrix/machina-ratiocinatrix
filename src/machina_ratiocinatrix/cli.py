@@ -56,13 +56,13 @@ def run():
     args = options_and_arguments().parse_args()
 
     # If no files are provided AND no data is being piped in - exit.
-    if not args.filenames:
-        # Check if stdin (fd 0) is ready to be read
-        readable, _, _ = select.select([sys.stdin], [], [], 0.1)
-        if not readable:
-            print("Error: No input files or piped text stream.")
-            options_and_arguments().print_help()
-            sys.exit(1)
+    # if not args.filenames:
+    #     # Check if stdin (fd 0) is ready to be read
+    #     readable, _, _ = select.select([sys.stdin], [], [], 0.1)
+    #     if not readable:
+    #         print("Error: No input files or piped text stream.")
+    #         options_and_arguments().print_help()
+    #         sys.exit(1)
 
     # Ingest files line by line. Join is here for long files.
     # lines = []
