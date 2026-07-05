@@ -23,17 +23,6 @@ headers = {
 }
 
 
-def machine_shop(machine_name, task, **additional):
-    print('Received: ', machine_name, task)
-    response = f"{machine_name}: I don't know. I can't help you with this."
-    return response
-
-
-def get_weather(location):
-    # print(f"Executing weather tool for location: {location}")
-    return {"temperature": "72F", "condition": "Sunny"}
-
-
 def query(payload):
     # Convert data dictionary to JSON and encode it to bytes
     data_bytes = json.dumps(payload).encode('utf-8')
