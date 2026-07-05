@@ -9,6 +9,7 @@ import urllib.request
 import urllib.error
 import json
 from os import environ
+from ..functions import *
 
 api_key = environ.get("DEPSEK_API_KEY", '')
 default_model = environ.get("DEPSEK_DEFAULT_MODEL", 'deepseek-v4-pro')
