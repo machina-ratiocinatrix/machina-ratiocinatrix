@@ -24,6 +24,21 @@ headers = {
 }
 
 
+def get_function(func_name):
+    # Look up tool by name in globals
+    func = globals().get(func_name)
+    # Look up in the caller frames
+    if not func:
+        import inspect
+        frame = inspect.currentframe().f_back
+        while frame:
+            if func_name in frame.f_globals:
+                func = frame.f_globals[func_name]
+                break
+            frame = frame.f_back
+    return func
+
+
 def query(payload):
     # Convert data dictionary to JSON and encode it to bytes
     data_bytes = json.dumps(payload).encode('utf-8')
@@ -102,12 +117,12 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
         function_calls = completion_message.get('tool_calls', [])
 
         if function_calls:
+            # Call all requested functions and create response messages.
             for function_call in function_calls:
                 call_id = function_call.get('id')
-                func = function_call.get('function')
+                func = function_call.get('function') # Old format of function.
                 func_name = func.get('name')
                 func_args_str = func.get('arguments', '{}')
-
                 try:
                     if isinstance(func_args_str, str):
                         func_args = json.loads(func_args_str)
@@ -117,24 +132,15 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
                     func_args = {}
                     print(f"Error parsing tool arguments for {func_name}: {e}")
 
-                # Look up tool by name in globals and caller frames
-                func = globals().get(func_name)
-                # if not func:
-                #     import inspect
-                #     frame = inspect.currentframe().f_back
-                #     while frame:
-                #         if func_name in frame.f_globals:
-                #             func = frame.f_globals[func_name]
-                #             break
-                #         frame = frame.f_back
+                func = get_function(func_name)
 
-                if func and callable(func):
+                if func and callable(func):  # not a duplicate
                     try:
-                        tool_result = func(**func_args)
-                        if isinstance(tool_result, (dict, list)):
-                            result = json.dumps(tool_result)
+                        function_result = func(**func_args)
+                        if isinstance(function_result, (dict, list)):
+                            result = json.dumps(function_result)
                         else:
-                            result = str(tool_result)
+                            result = str(function_result)
                     except Exception as e:
                         result = f"Error executing tool {func_name}: {str(e)}"
                         print(result)

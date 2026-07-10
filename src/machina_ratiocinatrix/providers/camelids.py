@@ -19,7 +19,7 @@ content_model = environ.get('META_DEFAULT_CONTENT_MODEL', 'Llama-3.3-70B-Instruc
 headers = {
     "Content-Type": "application/json",
     "Authorization": f"Bearer {api_key}",
-    "User-Agent": "Name-of-the-Machine"
+    "User-Agent": "Machina-Ratiocinatrix"
 }
 
 
