@@ -98,6 +98,28 @@ def machina(plato_text, config, **kwargs):
         thoughts = llm_soup_to_text(thoughts)
         return thoughts, text
 
+    elif provider == 'MetAI':
+        # Transform plato_text to MUJ format
+        messages = plato_text_to_muj(plato_text=plato_text,
+                                     machine_name=name)
+        # Call OpenAI API via opehaina
+        environ['METAI_API_KEY'] = api_key
+        try:
+            from .providers import metai
+        except ImportError:
+            print("metai module is missing.", file=sys.stderr)
+            sys.exit(1)
+
+        thoughts, text = metai.respond(
+            messages=messages,
+            instructions=system_prompt,
+            tools=tools,
+            **kwargs
+        )
+
+        thoughts = llm_soup_to_text(thoughts)
+        return thoughts, text
+
     elif provider == 'Meta':
         # Transform plato_text to CMJ format
         messages = plato_text_to_cmj(plato_text=plato_text,
