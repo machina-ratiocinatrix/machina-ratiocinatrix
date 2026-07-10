@@ -157,6 +157,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
 
             # Now that all responses have been gathered
             # we can change the payload and send them back
+            payload['include'] = [] # must be removed if response_id
             payload['previous_response_id'] = response_id
             payload['input'] = function_outputs_messages
         else:
