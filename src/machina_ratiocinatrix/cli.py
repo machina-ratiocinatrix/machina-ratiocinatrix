@@ -55,21 +55,6 @@ def run():
     """
     args = options_and_arguments().parse_args()
 
-    # If no files are provided AND no data is being piped in - exit.
-    # if not args.filenames:
-    #     # Check if stdin (fd 0) is ready to be read
-    #     readable, _, _ = select.select([sys.stdin], [], [], 0.1)
-    #     if not readable:
-    #         print("Error: No input files or piped text stream.")
-    #         options_and_arguments().print_help()
-    #         sys.exit(1)
-
-    # Ingest files line by line. Join is here for long files.
-    # lines = []
-    # for line in fileinput.input(files=args.filenames or ['-'], encoding="utf-8"):
-    #     lines.append(line)
-    # raw_input = "".join(lines)
-
     config = Config()
 
     if args.provider_api_key:
@@ -80,7 +65,7 @@ def run():
             elif args.provider_api_key.startswith('sk-ant-'):
                 config.provider = 'Anthropic'
                 os.environ['ANTHROPIC_API_KEY'] = args.provider_api_key
-            elif args.provider_api_key.startswith('LLM|'):
+            elif args.provider_api_key.startswith('LLM'):
                 config.provider = 'MetAI'
                 os.environ['METAI_API_KEY'] = args.provider_api_key
             else:

@@ -125,14 +125,14 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
 
                 # Look up tool by name in globals and caller frames
                 func = globals().get(func_name)
-                # if not func:
-                #     import inspect
-                #     frame = inspect.currentframe().f_back
-                #     while frame:
-                #         if func_name in frame.f_globals:
-                #             func = frame.f_globals[func_name]
-                #             break
-                #         frame = frame.f_back
+                if not func:
+                    import inspect
+                    frame = inspect.currentframe().f_back
+                    while frame:
+                        if func_name in frame.f_globals:
+                            func = frame.f_globals[func_name]
+                            break
+                        frame = frame.f_back
 
                 if func and callable(func):
                     try:
