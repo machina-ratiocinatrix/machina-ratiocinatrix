@@ -68,7 +68,11 @@ def run():
             elif args.provider_api_key.startswith('LLM'):
                 config.provider = 'MetAI'
                 os.environ['METAI_API_KEY'] = args.provider_api_key
-            else:
+            elif args.provider_api_key.startswith('tml-'):
+                config.provider = 'Tinker'
+                os.environ['TINKER_API_KEY'] = args.provider_api_key
+
+        else:
                 config.provider = 'DepSek'
                 os.environ['DEPSEK_API_KEY'] = args.provider_api_key
 
