@@ -21,7 +21,7 @@ api_base_ant = environ.get("TINKER_ANT_API_BASE", 'https://tinker.thinkingmachin
 headers = {
     "Content-Type": "application/json",
     "Authorization": f"Bearer {api_key}",
-    "User-Agent": "machine-thinking"
+    "User-Agent": "Machina-Ratiocinatrix"
 }
 
 
