@@ -60,12 +60,12 @@ def machina(plato_text, config, **kwargs):
         # Call OpenAI API
         environ['TINKER_API_KEY'] = api_key
         try:
-            from .providers import tink
+            from .providers import tinker
         except ImportError:
             print("tinker module is missing.", file=sys.stderr)
             sys.exit(1)
 
-        thoughts, text = tink.respond(
+        thoughts, text = tinker.respond(
             messages=messages,
             instructions=system_prompt,
             **kwargs
