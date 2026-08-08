@@ -9,7 +9,7 @@ import json
 import urllib.request
 import urllib.error
 from os import environ
-
+import subprocess
 
 api_key = environ.get("TINKER_API_KEY", '')
 default_model = environ.get("TINKER_DEFAULT_MODEL", 'thinkingmachines/Inkling')
@@ -23,6 +23,23 @@ headers = {
     "Authorization": f"Bearer {api_key}",
     "User-Agent": "Machina-Ratiocinatrix"
 }
+
+
+def machine_shop(machine_name, utterance):
+    process = subprocess.Popen(
+        [machine_name],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True  # This enables the text flag!
+    )
+
+    # communicate() takes the utterance and returns strings
+    stdout, stderr = process.communicate(utterance)
+    if stderr:
+        return f'Error: {stderr}'
+    else:
+        return stdout
 
 
 def get_function(func_name):
@@ -197,4 +214,4 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
 
 
 if __name__ == '__main__':
-   ...
+    ...
