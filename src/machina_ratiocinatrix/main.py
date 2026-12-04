@@ -56,7 +56,7 @@ def machina(plato_text, config, **kwargs):
     elif provider == 'Chinf':
         messages = plato_text_to_muj(plato_text=plato_text,
                                      machine_name=name)
-        environ['TINKER_API_KEY'] = api_key
+        environ['CHINF_API_KEY'] = api_key
         try:
             from .providers import chinf
         except ImportError:
