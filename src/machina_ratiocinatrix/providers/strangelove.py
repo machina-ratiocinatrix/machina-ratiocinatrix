@@ -9,16 +9,16 @@ from os import environ
 from ..functions import *
 from ..utilities import *
 
-api_key = environ.get('METAI_API_KEY', '')
-default_model = environ.get('METAI_DEFAULT_MODEL', 'muse-spark-1.1')
-api_base = environ.get('METAI_API_BASE', 'https://api.meta.ai/v1')
+api_key = environ.get('XAI_API_KEY', '')
+default_model = environ.get('XAI_DEFAULT_MODEL', 'grok-4.6')
+api_base = environ.get('XAI_API_BASE', 'https://api.x.ai/v1')
 
 
 # Set the mandatory headers
 headers = {
     'Content-Type': 'application/json',
     'Authorization': f'Bearer {api_key}',
-    'User-Agent': 'Name-of-the-Machina'
+    'User-Agent': 'Machina-Ratiocinatrix'
 }
 
 
@@ -36,22 +36,22 @@ def decode_output(output):
 
 
 def respond(messages=None, instructions=None, tools=None, **kwargs):
-    """
-    """
+    ''' All parameters should be in kwargs, but they are optional
+    '''
     # Receive the instruction
     instruction = kwargs.get('system_instruction', instructions)
 
     # Define the initial payload
     payload = {
-        "model":            kwargs.get("model", default_model),
-        "instructions":     instruction,
-        "input":            messages,
-        "max_output_tokens": kwargs.get("max_tokens", 132000),
-        "prompt_cache_retention": "in_memory",
-        "include": ["reasoning.encrypted_content"],
-        "reasoning": {
-            "effort": "high",
-            "summary": "detailed"
+        'model':            kwargs.get('model', default_model),
+        'instructions':     instruction,
+        'input':            messages,
+        'max_output_tokens': kwargs.get('max_tokens', 132000),
+        'prompt_cache_retention': 'in_memory',
+        'include': ['reasoning.encrypted_content'],
+        'reasoning': {
+            'effort': 'high',
+            'summary': 'detailed'
         }
     }
     # Tools if there are some
@@ -61,8 +61,8 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
 
     while True:
         # Query the API
-        result = query(payload, headers,
-                       url_suffix='/chat/completions',
+        result = result = query(payload, headers,
+                       url_suffix='/responses',
                        url_prefix=api_base)
         # id of the response
         response_id = result['id']
@@ -72,7 +72,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
             function_outputs_messages = []
             for function_call in function_calls:
                 call_id = function_call.get('call_id')
-                func_name = function_call.get('name', '')
+                func_name = function_call.get('name')
                 func_args_str = function_call.get('arguments', '{}')
                 # Look up tool by name in globals and caller frames
                 func = get_function(func_name)
@@ -80,15 +80,15 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
                 result = call_function(func, func_args)
 
                 tool_message = {
-                    "type": "function_call_output",
-                    "call_id": call_id,
-                    "output": result
+                    'type': 'function_call_output',
+                    'call_id': call_id,
+                    'output': result
                 }
                 function_outputs_messages.append(tool_message)
 
             # Now that all responses have been gathered
             # we can change the payload and send them back
-            payload['include'] = [] # must be removed if response_id
+            payload['instructions'] = None # must be removed if response_id
             payload['previous_response_id'] = response_id
             payload['input'] = function_outputs_messages
         else:

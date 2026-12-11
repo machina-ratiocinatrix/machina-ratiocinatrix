@@ -17,9 +17,9 @@ class Config:
     provider_api_key: str = field(default_factory=lambda: environ.get('PROVIDER_API_KEY', ''))
     provider: str = field(default_factory=lambda: environ.get('PROVIDER', ''))
     machine_organization_name: str = field(
-        default_factory=lambda: environ.get('MACHINE_ORGANIZATION_NAME', 'name-of-the-machina'))
+        default_factory=lambda: environ.get('MACHINE_ORGANIZATION_NAME', 'machina-ratiocinatrix'))
     private_repo_with_text: str = field(
-        default_factory=lambda: environ.get('PRIVATE_REPO_WITH_TEXT', 'name_of_the_machina'))
+        default_factory=lambda: environ.get('PRIVATE_REPO_WITH_TEXT', 'machina_ratiocinatrix'))
     system_prompt_file: str = field(default_factory=lambda: environ.get('SYSTEM_PROMPT_FILE', 'machina.yaml'))
     name: str = field(default_factory=lambda: environ.get('NAME', ''))
     instructions: str = field(default_factory=lambda: environ.get('INSTRUCTIONS', ''))
