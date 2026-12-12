@@ -15,17 +15,20 @@ description: >-
   following machines, give it a task or command and, 
   then - receive its thoughts and text in a response, preceded by the
   name of the machine (you can call several of them in parallel).
-  The list of machines is as follows:
-  Comprehending-Machine, it understands intricate details of the meaning of the text;
+  The machines are named according to a convention: <verb in infinitive>-machine; the verb describes explicitly the capability of the machine that can be put into action. For example: Reasoning-Machine - reasons, Judging-Machine - judges (passes judgements), etc.
+  
+  The list of available machines is as follows:
+  Comprehending-Machine, it understands intricate details of the meaning of a given text;
   Thinking-Machine, it thinks more deeply, because it possesses a special skill of critical thinking;
-  Reasoning-Machine, it reasons in every way possible about the topic that you give it, but in the context of ongoing conversation;
-  Reflecting-Machine, it reflects on what is being said or the intermediate thoughts and ideas that you can give it.
+  Reasoning-Machine, it reasons in every way possible about the topic that you give to it, but in the context of ongoing conversation;
+  Reflecting-Machine, it reflects on what has or is being said or the intermediate thoughts and ideas given to it;
+  
   When you task any of these machines they can see the overall context of the conversation that you are participating in, you don't need to retell it. You can reference a specific utterance in this conversation in your task.
   After receiving the response of the requested machine think about the way it changes
-  your perspective and use this new knowledge and understanding in
-  your own thinking. Think about the 'machine_shop' as a way of doing
-  the cumbersome or exhausting parts of your own job, or a part of the job that requires special skill that the particular machine has as it follows
-  from its name.
+  your perspective and use this new knowledge and understanding in your own thinking.
+  Think about the 'machine_shop' as a way of doing the cumbersome or exhausting parts of
+  your own job, or a part of the job that requires special skill that the particular machine has (as it follows
+  from its name).
 
 tools:
   - type: "function"
