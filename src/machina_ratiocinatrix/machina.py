@@ -116,10 +116,10 @@ def machina(plato_text, config, **kwargs):
 
     elif provider == 'DepSek':
         # Transform plato_text to CMJ format
-        messages = plato_text_to_cmj(plato_text=plato_text,
+        messages = plato_text_to_muj(plato_text=plato_text,
                                      machine_name=name)
         # Transform new tools definition into an old one.
-        oldtls = newtls_to_oldtls(tools_definition=tools)
+        # oldtls = newtls_to_oldtls(tools_definition=tools)
         # Call DepSek API
         environ['DEPSEK_API_KEY'] = api_key
         try:
@@ -131,7 +131,7 @@ def machina(plato_text, config, **kwargs):
         thoughts, text = depsek.respond(
             messages=messages,
             instructions=system_prompt,
-            tools=oldtls,
+            tools=tools, #oldtls,
             **kwargs
         )
 

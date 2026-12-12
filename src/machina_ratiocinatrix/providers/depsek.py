@@ -51,7 +51,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
     while True:
         # Query the API
         result = query(payload, headers,
-                       url_suffix='/chat/completions',
+                       url_suffix='/responses',
                        url_prefix=api_base)
         # id of the response
         response_id = result['id']
