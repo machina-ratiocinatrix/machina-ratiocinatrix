@@ -22,6 +22,10 @@ description: >-
   Thinking-Machine, it thinks more deeply, because it possesses a special skill of critical thinking;
   Reasoning-Machine, it reasons in every way possible about the topic that you give to it, but in the context of ongoing conversation;
   Reflecting-Machine, it reflects on what has or is being said or the intermediate thoughts and ideas given to it;
+  Analysing-Machine, it analyses the problems given to it in the form of texts;
+  Judging-Machine, it judges and passes a prudential judgement on a requested question or subject;
+  Predicting-Machine, it predicts the potential outcome(s) of the sequence of events or thoughts within a reasoning chain;
+  Summarizing-Machine, it summarizes previous thoughts or reasoning steps of the context of a text given to it.
   
   When you task any of these machines they can see the overall context of the conversation that you are participating in, you don't need to retell it. You can reference a specific utterance in this conversation in your task.
   After receiving the response of the requested machine think about the way it changes
@@ -44,7 +48,11 @@ tools:
       properties:
         machine_name:
           type: "string"
-          enum: ["Comprehending-Machine", "Thinking-Machine", "Reasoning-Machine", "Reflecting-Machine"]
+          enum: ["Comprehending-Machine", "Thinking-Machine",
+                 "Reasoning-Machine", "Reflecting-Machine",
+                 "Analysing-Machine", "Judging-Machine",
+                 "Predicting-Machine", "Summarizing-Machine"
+          ]
           description: >
             The name of the machine to be activated. See system instructions for
             definitions of each machine and its abilities.

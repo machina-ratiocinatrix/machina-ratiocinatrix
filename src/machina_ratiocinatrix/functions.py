@@ -16,10 +16,10 @@ AVAILABLE_MACHINES = {
     'thinking-machine',
     'reasoning-machine',
     'reflecting-machine',
-    # 'judging-machine',
-    # 'predicting-machine',
-    # 'summarizing-machine',
-    # 'analyzing-machine'
+    'judging-machine',
+    'predicting-machine',
+    'summarizing-machine',
+    'analyzing-machine'
 }
 
 
