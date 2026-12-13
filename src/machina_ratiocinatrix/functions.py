@@ -23,7 +23,7 @@ AVAILABLE_MACHINES = {
 }
 
 
-def machine_shop(machine_name: str, utterance: str) -> dict:
+def machine_shop(machine_name: str, utterance: str):
     """ Spins up the requested machine package as a secure subprocess, pipes
         the text workload utterance into stdin, and grabs stdout output safely.
     """
@@ -46,19 +46,19 @@ def machine_shop(machine_name: str, utterance: str) -> dict:
             text=True
         )
 
-        # Send data and wait up to 60 seconds
+        # Send data and wait up to 3000 seconds
         stdout_capture, stderr_capture = process.communicate(input=utterance, timeout=3000)
 
         if process.returncode == 0:
             response = {
                 'status': 'success',
-                'engine': normalized_machine,
+                'machine': normalized_machine,
                 'output': stdout_capture.strip()
             }
         else:
             response = {
-                'status': 'engine_runtime_failure',
-                'engine': normalized_machine,
+                'status': 'machine_runtime_failure',
+                'machine': normalized_machine,
                 'exit_code': process.returncode,
                 'error_log': stderr_capture.strip()
             }
@@ -68,7 +68,7 @@ def machine_shop(machine_name: str, utterance: str) -> dict:
         response = {
             'status': 'error',
             'error_type': 'timeout',
-            'message': f"Engine '{normalized_machine}' execution timed out after 60 seconds."
+            'message': f"{normalized_machine} execution timed out after 3000 seconds."
         }
     except Exception as system_fault:
         response = {
@@ -76,8 +76,9 @@ def machine_shop(machine_name: str, utterance: str) -> dict:
             'error_type': 'system_fault',
             'message': f'Subprocess spawning failure: {str(system_fault)}'
         }
+    output_string = json.dumps(response)
 
-    return json.dumps(response)
+    return output_string
 
 
 def get_weather(location):

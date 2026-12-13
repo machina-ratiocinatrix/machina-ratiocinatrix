@@ -11,7 +11,7 @@ from ..functions import *
 
 # The configuration.
 api_key = environ.get("ABLITERATION_API_KEY", '')
-default_model = environ.get("ABLITERATION_DEFAULT_MODEL", 'abliterated-model-large-v2')
+default_model = environ.get("ABLITERATION_DEFAULT_MODEL", 'abliterated-model')
 api_base = environ.get("ABLITERATION_API_BASE", 'https://api.abliteration.ai/v1')
 
 # Set the mandatory headers
