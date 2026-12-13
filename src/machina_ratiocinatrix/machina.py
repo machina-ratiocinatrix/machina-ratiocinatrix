@@ -24,6 +24,7 @@ def machina(plato_text, config, **kwargs):
 
     provider = config.provider
     api_key  = config.provider_api_key
+    kwargs['context'] = plato_text
     
     if provider == 'OpenAI':
         # Transform plato_text to MUJ format

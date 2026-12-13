@@ -29,7 +29,7 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
     """
     normalized_machine = machine_name.strip().lower()
 
-    context = kwargs.get('context', '')
+    context = kwargs.get('context', '') + '\n\n'
 
 
     # Check whether the machine is available
@@ -39,7 +39,7 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
             'error_type': 'absent_machine'
         }
     # Form a valid query to the machine
-    request = f'Machina-Ratiocinatrix: {machine_name}, {utterance}\n\n'
+    request = context + f'Machina-Ratiocinatrix: {machine_name}, {utterance}\n\n'
 
     # DEBUG: print out the request in terminal
     print(request)
@@ -84,9 +84,10 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
             'error_type': 'system_fault',
             'message': f'{machine_name} spawning failure: {str(system_fault)}'
         }
+
     output_string = json.dumps(response)
     # DEBUG: Print out the result in terminal
-    print(f"{output_string}\n\n")
+    print(f"{output_string}")
 
     return output_string
 
