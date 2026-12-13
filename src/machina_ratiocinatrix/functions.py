@@ -28,6 +28,8 @@ def machine_shop(machine_name: str, utterance: str):
         the text workload utterance into stdin, and grabs stdout output safely.
     """
     normalized_machine = machine_name.strip().lower()
+    # DEBUG: print out the request in terminal
+    print(f"{normalized_machine}, {utterance}!\n\n")
 
     # Check whether the machine is available
     if normalized_machine not in AVAILABLE_MACHINES:
@@ -77,6 +79,8 @@ def machine_shop(machine_name: str, utterance: str):
             'message': f'Subprocess spawning failure: {str(system_fault)}'
         }
     output_string = json.dumps(response)
+    # DEBUG: Print out the result in terminal
+    print(f"{output_string}\n\n")
 
     return output_string
 
