@@ -28,15 +28,19 @@ def machine_shop(machine_name: str, utterance: str):
         the text workload utterance into stdin, and grabs stdout output safely.
     """
     normalized_machine = machine_name.strip().lower()
-    # DEBUG: print out the request in terminal
-    print(f"{normalized_machine}, {utterance}!\n\n")
+
 
     # Check whether the machine is available
     if normalized_machine not in AVAILABLE_MACHINES:
         return {
             'status': 'error',
-            'error_type': 'unknown_machine'
+            'error_type': 'absent_machine'
         }
+    # Form a valid query to the machine
+    request = f'Machina-Ratiocinatrix: {machine_name}, {utterance}.\n\n'
+
+    # DEBUG: print out the request in terminal
+    print(request)
 
     # Execute Subprocess Pipeline
     try:
@@ -49,7 +53,7 @@ def machine_shop(machine_name: str, utterance: str):
         )
 
         # Send data and wait up to 3000 seconds
-        stdout_capture, stderr_capture = process.communicate(input=utterance, timeout=3000)
+        stdout_capture, stderr_capture = process.communicate(input=request, timeout=3000)
 
         if process.returncode == 0:
             response = {
