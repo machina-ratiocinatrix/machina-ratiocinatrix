@@ -29,6 +29,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
     '''
     # Receive the instruction
     instruction = kwargs.get('system_instruction', instructions)
+    kwa = {'context': messages}
 
     # Define the initial payload
     payload = {
@@ -66,7 +67,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
                 # Look up tool by name in globals and caller frames
                 func = get_function(func_name)
                 func_args = get_func_args(func_args_str)
-                result = call_function(func, func_args)
+                result = call_function(func, func_args, **kwa)
 
                 tool_message = {
                     'type': 'function_call_output',

@@ -23,11 +23,13 @@ AVAILABLE_MACHINES = {
 }
 
 
-def machine_shop(machine_name: str, utterance: str):
+def machine_shop(machine_name: str, utterance: str, **kwargs):
     """ Spins up the requested machine package as a secure subprocess, pipes
         the text workload utterance into stdin, and grabs stdout output safely.
     """
     normalized_machine = machine_name.strip().lower()
+
+    context = kwargs.get('context', '')
 
 
     # Check whether the machine is available

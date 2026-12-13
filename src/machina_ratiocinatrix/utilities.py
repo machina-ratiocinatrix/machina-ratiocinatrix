@@ -465,10 +465,10 @@ def get_func_args(func_args_def):
     return func_args
 
 
-def call_function(func, func_args):
+def call_function(func, func_args, **kwargs):
     if func and callable(func):
         try:
-            tool_result = func(**func_args)
+            tool_result = func(**func_args, **kwargs)
             if isinstance(tool_result, (dict, list)):
                 result = json.dumps(tool_result)
             else:
