@@ -37,7 +37,7 @@ def machine_shop(machine_name: str, utterance: str):
             'error_type': 'absent_machine'
         }
     # Form a valid query to the machine
-    request = f'Machina-Ratiocinatrix: {machine_name}, {utterance}.\n\n'
+    request = f'Machina-Ratiocinatrix: {machine_name}, {utterance}\n\n'
 
     # DEBUG: print out the request in terminal
     print(request)
@@ -58,13 +58,13 @@ def machine_shop(machine_name: str, utterance: str):
         if process.returncode == 0:
             response = {
                 'status': 'success',
-                'machine': normalized_machine,
+                # 'machine': normalized_machine,
                 'output': stdout_capture.strip()
             }
         else:
             response = {
                 'status': 'machine_runtime_failure',
-                'machine': normalized_machine,
+                'machine': machine_name,
                 'exit_code': process.returncode,
                 'error_log': stderr_capture.strip()
             }
@@ -74,13 +74,13 @@ def machine_shop(machine_name: str, utterance: str):
         response = {
             'status': 'error',
             'error_type': 'timeout',
-            'message': f"{normalized_machine} execution timed out after 3000 seconds."
+            'message': f"{machine_name} execution timed out after 3000 seconds."
         }
     except Exception as system_fault:
         response = {
             'status': 'error',
             'error_type': 'system_fault',
-            'message': f'Subprocess spawning failure: {str(system_fault)}'
+            'message': f'{machine_name} spawning failure: {str(system_fault)}'
         }
     output_string = json.dumps(response)
     # DEBUG: Print out the result in terminal
