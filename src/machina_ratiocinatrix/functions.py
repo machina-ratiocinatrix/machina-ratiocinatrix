@@ -6,8 +6,10 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 """
 import json
-import subprocess
 import random
+import importlib
+import subprocess
+import sys
 
 
 # List of available machines
@@ -21,12 +23,26 @@ AVAILABLE_MACHINES = {
     'summarizing-machine',
     'analyzing-machine'
 }
+# package_name = 'machine-shop'
+# module_name = 'machine_shop'
 
 
 def machine_shop(machine_name: str, utterance: str, **kwargs):
     """ Spins up the requested machine package as a secure subprocess, pipes
         the text workload utterance into stdin, and grabs stdout output safely.
     """
+    # try:
+    #     machine = importlib.import_module(module_name)
+    # except ImportError:
+    #     print(f"'{package_name}' not found. Installing...")
+    #     subprocess.check_call([sys.executable, "-m", "pip", "install", package_name])
+    #
+    #     # Refresh import caches so Python recognizes the newly installed package
+    #     importlib.invalidate_caches()
+    #     machine = importlib.import_module(module_name)
+    #
+    # print(f"Successfully imported {module_name}!")
+
     normalized_machine = machine_name.strip().lower()
 
     context = kwargs.get('context', '') + '\n\n'
@@ -38,11 +54,12 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
             'status': 'error',
             'error_type': 'absent_machine'
         }
+    # for the call
+    the_call = f'Machina-Ratiocinatrix: {machine_name}, {utterance}\n\n'
+    # DEBUG: print out the call in terminal
+    print(the_call)
     # Form a valid query to the machine
-    request = context + f'Machina-Ratiocinatrix: {machine_name}, {utterance}\n\n'
-
-    # DEBUG: print out the request in terminal
-    print(request)
+    request = context + the_call
 
     # Execute Subprocess Pipeline
     try:
@@ -60,9 +77,10 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
         if process.returncode == 0:
             response = {
                 'status': 'success',
-                # 'machine': normalized_machine,
                 'output': stdout_capture.strip()
             }
+            # DEBUG print out the machine response
+            print(response['output'])
         else:
             response = {
                 'status': 'machine_runtime_failure',
@@ -87,7 +105,7 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
 
     output_string = json.dumps(response)
     # DEBUG: Print out the result in terminal
-    print(f"{output_string}")
+    # print(f"{output_string}")
 
     return output_string
 
