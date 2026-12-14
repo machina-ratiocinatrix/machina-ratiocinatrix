@@ -530,49 +530,49 @@ def decode_output(output):
     return thoughts, text, function_calls
 
 
-package_name = "machine-shop"
-module_name = "machine_shop"
+# package_name = "machine-shop"
+# module_name = "machine_shop"
 
 
-def get_latest_pypi_version(pkg):
-    url = f"https://pypi.org/pypi/{pkg}/json"
-    with urllib.request.urlopen(url, timeout=5) as response:
-        data = json.loads(response.read().decode("utf-8"))
-        return data["info"]["version"]
+# def get_latest_pypi_version(pkg):
+#     url = f"https://pypi.org/pypi/{pkg}/json"
+#     with urllib.request.urlopen(url, timeout=5) as response:
+#         data = json.loads(response.read().decode("utf-8"))
+#         return data["info"]["version"]
+#
+#
+# def ensure_latest_import(pkg, mod):
+#     needs_install = False
+#
+#     try:
+#         installed_version = version(pkg)
+#         try:
+#             latest_version = get_latest_pypi_version(pkg)
+#             if installed_version != latest_version:
+#                 print(
+#                     f"Update found for '{pkg}' ({installed_version} ->"
+#                     f" {latest_version}). Upgrading..."
+#                 )
+#                 needs_install = True
+#         except Exception:
+#             # Proceed with the installed version if PyPI cannot be reached
+#             print(
+#                 f"Could not check PyPI for updates. Using installed version"
+#                 f" ({installed_version})."
+#             )
+#     except PackageNotFoundError:
+#         print(f"'{pkg}' is not installed. Installing latest version...")
+#         needs_install = True
+#
+#     if needs_install:
+#         subprocess.check_call(
+#             [sys.executable, "-m", "pip", "install", "--upgrade", pkg]
+#         )
+#         importlib.invalidate_caches()
+#
+#     return importlib.import_module(mod)
+#
 
-
-def ensure_latest_import(pkg, mod):
-    needs_install = False
-
-    try:
-        installed_version = version(pkg)
-        try:
-            latest_version = get_latest_pypi_version(pkg)
-            if installed_version != latest_version:
-                print(
-                    f"Update found for '{pkg}' ({installed_version} ->"
-                    f" {latest_version}). Upgrading..."
-                )
-                needs_install = True
-        except Exception:
-            # Proceed with the installed version if PyPI cannot be reached
-            print(
-                f"Could not check PyPI for updates. Using installed version"
-                f" ({installed_version})."
-            )
-    except PackageNotFoundError:
-        print(f"'{pkg}' is not installed. Installing latest version...")
-        needs_install = True
-
-    if needs_install:
-        subprocess.check_call(
-            [sys.executable, "-m", "pip", "install", "--upgrade", pkg]
-        )
-        importlib.invalidate_caches()
-
-    return importlib.import_module(mod)
-
-
-machine_shop = ensure_latest_import(package_name, module_name)
-print(f"Successfully imported '{module_name}'!")
-
+# machine_shop = ensure_latest_import(package_name, module_name)
+# print(f"Successfully imported '{module_name}'!")
+#
