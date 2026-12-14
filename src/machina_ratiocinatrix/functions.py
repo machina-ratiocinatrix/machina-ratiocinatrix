@@ -55,7 +55,7 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
             'error_type': 'absent_machine'
         }
     # for the call
-    the_call = f'Machina-Ratiocinatrix: {machine_name}, {utterance}\n\n'
+    the_call = f'Machina-Ratiocinatrix: {machine_name}, {utterance}\n'
     # DEBUG: print out the call in terminal
     print(the_call)
     # Form a valid query to the machine
@@ -80,7 +80,7 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
                 'output': stdout_capture.strip()
             }
             # DEBUG print out the machine response
-            print(response['output'])
+            print(response['output'], '\n')
         else:
             response = {
                 'status': 'machine_runtime_failure',
