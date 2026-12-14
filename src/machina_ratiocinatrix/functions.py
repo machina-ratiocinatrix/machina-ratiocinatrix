@@ -57,7 +57,7 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
     # for the call
     the_call = f'Machina-Ratiocinatrix: {machine_name}, {utterance}\n'
     # DEBUG: print out the call in terminal
-    print(the_call)
+    print('\n', the_call)
     # Form a valid query to the machine
     request = context + the_call
 
