@@ -16,6 +16,7 @@ class Config:
     github_email: str = field(default_factory=lambda: environ.get('GITHUB_EMAIL', ''))
     provider_api_key: str = field(default_factory=lambda: environ.get('PROVIDER_API_KEY', ''))
     provider: str = field(default_factory=lambda: environ.get('PROVIDER', ''))
+    model: str = field(default_factory=lambda: environ.get('MODEL', ''))
     machine_organization_name: str = field(
         default_factory=lambda: environ.get('MACHINE_ORGANIZATION_NAME', 'machina-ratiocinatrix'))
     private_repo_with_text: str = field(
