@@ -10,6 +10,8 @@ import random
 import importlib
 import subprocess
 import sys
+import os
+from yaml import safe_load as yl
 
 
 # List of available machines
@@ -25,6 +27,13 @@ AVAILABLE_MACHINES = {
 }
 # package_name = 'machine-shop'
 # module_name = 'machine_shop'
+
+
+def read_machina_config(file_name):
+    with open(file_name) as f:
+        raw_yaml = f.read()
+        config_dict = yl(raw_yaml)
+    return config_dict
 
 
 def machine_shop(machine_name: str, utterance: str, **kwargs):
@@ -62,15 +71,24 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
     request = context + the_call
 
     # Execute Subprocess Pipeline
+    initial_env = os.environ.copy()
+    env_copy = os.environ.copy()
     try:
+        os.environ["PATH"] = f"{env_copy['PATH']}:/home/alxfed/.local/bin"
+        config_file = '/home/alxfed/credo/.env_machine'
+        config_dict = read_machina_config(config_file)
+        os.environ["GITHUB_TOKEN"] = config_dict.get('GITHUB_TOKEN', '')
+        os.environ["PROVIDER"] = config_dict.get('PROVIDER', '')
+        os.environ["PROVIDER_API_KEY"] = config_dict.get('PROVIDER_API_KEY', '')
+        os.environ["MODEL"] = config_dict.get('MODEL', '')
         process = subprocess.Popen(
-            [normalized_machine], # Executes the package via active environment
+            [normalized_machine],
+            # env=env_copy,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True
         )
-
         # Send data and wait up to 3000 seconds
         stdout_capture, stderr_capture = process.communicate(input=request, timeout=3000)
 
@@ -102,6 +120,9 @@ def machine_shop(machine_name: str, utterance: str, **kwargs):
             'error_type': 'system_fault',
             'message': f'{machine_name} spawning failure: {str(system_fault)}'
         }
+    finally:
+        os.environ.clear()
+        os.environ.update(env_copy)
 
     output_string = json.dumps(response)
     # DEBUG: Print out the result in terminal
