@@ -16,6 +16,7 @@ from yaml import safe_load as yl
 
 # List of available machines
 AVAILABLE_MACHINES = {
+    'reading-machine',
     'comprehending-machine',
     'thinking-machine',
     'reasoning-machine',
@@ -24,6 +25,10 @@ AVAILABLE_MACHINES = {
     'predicting-machine',
     'summarizing-machine',
     'analyzing-machine'
+    'intuiting-machine'
+    'ratiocinating-machine'
+    'knowing-machine'
+    'guessing-machine'
 }
 # package_name = 'machine-shop'
 # module_name = 'machine_shop'
