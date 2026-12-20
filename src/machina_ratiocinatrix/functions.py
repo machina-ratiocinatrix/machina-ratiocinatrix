@@ -20,15 +20,16 @@ AVAILABLE_MACHINES = {
     'comprehending-machine',
     'thinking-machine',
     'reasoning-machine',
+    'ratiocinating-machine',
     'reflecting-machine',
+    'intuiting-machine',
+    'analyzing-machine',
+    'knowing-machine',
+    'guessing-machine',
     'judging-machine',
     'predicting-machine',
     'summarizing-machine',
-    'analyzing-machine',
-    'intuiting-machine',
-    'ratiocinating-machine',
-    'knowing-machine',
-    'guessing-machine'
+    'hypothesizing-machine'
 }
 # package_name = 'machine-shop'
 # module_name = 'machine_shop'
