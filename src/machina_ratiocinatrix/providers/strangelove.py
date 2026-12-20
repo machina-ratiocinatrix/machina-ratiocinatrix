@@ -59,6 +59,9 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
         payload['tools'] = tools
         payload['tool_choice'] = 'auto'
 
+    # The complete chain of thought
+    all_thoughts = ''
+
     while True:
         # Query the API
         result = result = query(payload, headers,
@@ -67,6 +70,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
         # id of the response
         response_id = result['id']
         thoughts, text, function_calls = decode_output(result.get('output', {}))
+        all_thoughts += thoughts + '\n'
 
         if function_calls:
             function_outputs_messages = []
@@ -94,7 +98,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
         else:
             break
 
-    return thoughts, text
+    return all_thoughts, text
 
 
 if __name__ == '__main__':

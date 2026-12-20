@@ -46,9 +46,11 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
     # Tools if there are some
     if tools:
         payload['tools'] = tools
+        payload['parallel_tool_calls'] = True
+        payload['max_tool_calls'] = kwargs.get("max_tool_calls", None)
         payload['tool_choice'] = 'auto'
 
-    # The complete chain of thout
+    # The complete chain of thought
     all_thoughts = ''
 
     while True:
