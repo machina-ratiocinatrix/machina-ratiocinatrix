@@ -24,10 +24,10 @@ AVAILABLE_MACHINES = {
     'judging-machine',
     'predicting-machine',
     'summarizing-machine',
-    'analyzing-machine'
-    'intuiting-machine'
-    'ratiocinating-machine'
-    'knowing-machine'
+    'analyzing-machine',
+    'intuiting-machine',
+    'ratiocinating-machine',
+    'knowing-machine',
     'guessing-machine'
 }
 # package_name = 'machine-shop'
